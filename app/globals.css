@@ -1,0 +1,251 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* CPP brand palette — available as bg-cpp-green-*, text-cpp-gold, etc. */
+  --color-cpp-green-50: #F1F8F4;
+  --color-cpp-green-100: #E3F2EA;
+  --color-cpp-green-200: #BFE5CC;
+  --color-cpp-green-300: #86CFA1;
+  --color-cpp-green-400: #4A9B6A;
+  --color-cpp-green-500: #2E7849;
+  --color-cpp-green-600: #235E36;
+  --color-cpp-green: #1E4D2B;
+  --color-cpp-green-700: #173E22;
+  --color-cpp-gold-100: #FEEDC4;
+  --color-cpp-gold-300: #FBC95E;
+  --color-cpp-gold: #F9AD16;
+  --color-cpp-gold-700: #BD8B13;
+  --color-paper: #FAF8F4;
+
+  /* Fonts */
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-serif: var(--font-serif);
+  --font-mono: var(--font-mono);
+
+  /* Border radius */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-3xl: 32px;
+  --radius-4xl: 40px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 0 0 hsl(140 30% 10% / 0.04);
+  --shadow-sm: 0 1px 2px 0 hsl(140 30% 10% / 0.06), 0 1px 1px -0.5px hsl(140 30% 10% / 0.04);
+  --shadow: 0 2px 4px -1px hsl(140 30% 10% / 0.08), 0 4px 8px -2px hsl(140 30% 10% / 0.06);
+  --shadow-md: 0 2px 4px -1px hsl(140 30% 10% / 0.08), 0 4px 8px -2px hsl(140 30% 10% / 0.06);
+  --shadow-lg: 0 8px 16px -4px hsl(140 30% 10% / 0.10), 0 16px 32px -8px hsl(140 30% 10% / 0.08);
+  --shadow-xl: 0 24px 48px -12px hsl(140 30% 10% / 0.18);
+}
+
+:root {
+  /* ---------- Brand ---------- */
+  --cpp-green:     #1E4D2B;
+  --cpp-green-700: #173E22;
+  --cpp-green-600: #235E36;
+  --cpp-green-500: #2E7849;
+  --cpp-green-400: #4A9B6A;
+  --cpp-green-300: #86CFA1;
+  --cpp-green-200: #BFE5CC;
+  --cpp-green-100: #E3F2EA;
+  --cpp-green-50:  #F1F8F4;
+  --cpp-gold:      #F9AD16;
+  --cpp-gold-700:  #BD8B13;
+  --cpp-gold-300:  #FBC95E;
+  --cpp-gold-100:  #FEEDC4;
+
+  /* ---------- Neutrals ---------- */
+  --paper:    #FAF8F4;
+  --paper-2:  #F2EFE8;
+  --ink-50:   #EFEDE6;
+  --ink-100:  #E5E2D9;
+  --ink-200:  #D6D2C5;
+  --ink-300:  #B8B3A3;
+  --ink-400:  #908B7B;
+  --ink-500:  #6B6757;
+  --ink-600:  #4A4738;
+  --ink-700:  #2F2D24;
+  --ink-800:  #1C1B16;
+  --ink-900:  #0E1A12;
+
+  /* ---------- Fonts ---------- */
+  --font-sans:    'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-serif:   'Newsreader', ui-serif, Georgia, serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ---------- Extra semantic tokens ---------- */
+  --bg:           var(--paper);
+  --bg-elevated:  #FFFFFF;
+  --bg-subtle:    var(--paper-2);
+  --bg-muted:     var(--ink-50);
+  --fg:           var(--ink-800);
+  --fg-muted:     var(--ink-500);
+  --fg-subtle:    var(--ink-400);
+  --border-strong:  var(--ink-200);
+  --border-subtle:  #ECE8DC;
+  --primary-soft:   var(--cpp-green-100);
+  --primary-soft-fg: var(--cpp-green-700);
+  --accent-soft:    var(--cpp-gold-100);
+  --success:        #16A34A;
+  --success-soft:   #DCFCE7;
+  --warning:        #D97706;
+  --warning-soft:   #FEF3C7;
+  --danger:         #DC2626;
+  --danger-soft:    #FEE2E2;
+  --info:           #0284C7;
+  --info-soft:      #E0F2FE;
+  --selection-bg:   var(--cpp-green-200);
+  --selection-fg:   var(--cpp-green-700);
+  --shadow-inset-input: inset 0 1px 0 0 hsl(140 30% 10% / 0.04);
+
+  /* ---------- Brand mark tokens ---------- */
+  --logo-bg:          var(--cpp-green);
+  --logo-fg:          var(--paper);
+  --logo-dot:         var(--cpp-gold);
+  --logo-border:      transparent;
+  --brand-name-color: var(--cpp-green);
+  --brand-tld-color:  var(--cpp-gold-700);
+
+  /* ---------- shadcn semantic variables ---------- */
+  --background:          var(--paper);
+  --foreground:          var(--ink-800);
+  --card:                #FFFFFF;
+  --card-foreground:     var(--ink-800);
+  --popover:             #FFFFFF;
+  --popover-foreground:  var(--ink-800);
+  --primary:             var(--cpp-green);
+  --primary-foreground:  var(--paper);
+  --secondary:           var(--ink-50);
+  --secondary-foreground: var(--ink-800);
+  --muted:               var(--ink-50);
+  --muted-foreground:    var(--ink-500);
+  --accent:              var(--ink-50);
+  --accent-foreground:   var(--ink-800);
+  --destructive:         #DC2626;
+  --border:              #E2DED1;
+  --input:               #E2DED1;
+  --ring:                color-mix(in oklab, var(--cpp-green) 50%, transparent);
+  --radius:              8px;
+  --sidebar:             var(--paper);
+  --sidebar-foreground:  var(--ink-800);
+  --sidebar-primary:     var(--cpp-green);
+  --sidebar-primary-foreground: var(--paper);
+  --sidebar-accent:      var(--ink-50);
+  --sidebar-accent-foreground: var(--ink-800);
+  --sidebar-border:      #E2DED1;
+  --sidebar-ring:        color-mix(in oklab, var(--cpp-green) 50%, transparent);
+}
+
+.dark {
+  --bg:           #172618;
+  --bg-elevated:  #1C2E22;
+  --bg-subtle:    #213528;
+  --bg-muted:     #273D2C;
+  --fg:           #ECEAE0;
+  --fg-muted:     #B5B2A3;
+  --fg-subtle:    #7E7B6C;
+  --border-strong:  #354A3A;
+  --border-subtle:  #233228;
+  --primary-soft:   #1B3325;
+  --primary-soft-fg: var(--cpp-green-200);
+  --accent-soft:    #3A2D10;
+  --success:        #4ADE80;
+  --success-soft:   #143824;
+  --warning:        #FBBF24;
+  --warning-soft:   #3A2A0E;
+  --danger:         #F87171;
+  --danger-soft:    #3A1818;
+  --info:           #38BDF8;
+  --info-soft:      #0F2A3A;
+  --selection-bg:   #1B3325;
+  --selection-fg:   var(--cpp-green-200);
+  --shadow-inset-input: inset 0 1px 0 0 hsl(0 0% 100% / 0.03);
+
+  /* ---------- Brand mark tokens (dark) ---------- */
+  --logo-bg:          #142319;
+  --logo-fg:          #86CFA1;
+  --logo-dot:         var(--cpp-gold);
+  --logo-border:      #243329;
+  --brand-name-color: #86CFA1;
+  --brand-tld-color:  #FBC95E;
+
+  --background:          #172618;
+  --foreground:          #ECEAE0;
+  --card:                #1C2E22;
+  --card-foreground:     #ECEAE0;
+  --popover:             #1C2E22;
+  --popover-foreground:  #ECEAE0;
+  --primary:             var(--cpp-green-300);
+  --primary-foreground:  #0E1A12;
+  --secondary:           #273D2C;
+  --secondary-foreground: #ECEAE0;
+  --muted:               #273D2C;
+  --muted-foreground:    #B5B2A3;
+  --accent:              #273D2C;
+  --accent-foreground:   #ECEAE0;
+  --destructive:         #F87171;
+  --border:              #2C3E31;
+  --input:               #2C3E31;
+  --ring:                color-mix(in oklab, var(--cpp-green-300) 55%, transparent);
+  --sidebar:             #172618;
+  --sidebar-foreground:  #ECEAE0;
+  --sidebar-primary:     var(--cpp-green-300);
+  --sidebar-primary-foreground: #0E1A12;
+  --sidebar-accent:      #273D2C;
+  --sidebar-accent-foreground: #ECEAE0;
+  --sidebar-border:      #2C3E31;
+  --sidebar-ring:        color-mix(in oklab, var(--cpp-green-300) 55%, transparent);
+
+  --shadow-xs: 0 1px 0 0 hsl(0 0% 0% / 0.30);
+  --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.40);
+  --shadow:    0 4px 8px -2px hsl(0 0% 0% / 0.50);
+  --shadow-md: 0 4px 8px -2px hsl(0 0% 0% / 0.50);
+  --shadow-lg: 0 12px 24px -8px hsl(0 0% 0% / 0.55);
+  --shadow-xl: 0 24px 48px -12px hsl(0 0% 0% / 0.65);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--selection-bg);
+    color: var(--selection-fg);
+  }
+}
